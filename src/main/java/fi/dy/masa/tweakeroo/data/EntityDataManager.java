@@ -141,7 +141,7 @@ public class EntityDataManager implements IClientTickHandler, IDataSyncer
             {
                 if (this.lastMetaRequestTime > 0L && (now - this.lastMetaRequestTime) > 4000L)
                 {
-                    // Give up after 10 seconds, and don't continuously request metadata.
+                    // Give up after 4 seconds, and don't continuously request metadata.
                     HANDLER.tracker().tickState(NetworkState.GENERAL_ERROR);
                     HANDLER.tracker().lock();
                     HANDLER.tracker().displayTopStatusMessage();
