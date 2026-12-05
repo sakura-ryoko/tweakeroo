@@ -23,13 +23,4 @@ public class MixinCamera_freeCam
             cir.setReturnValue(FogType.NONE);
         }
     }
-
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void tweakeroo_disableSmartCulling(CameraRenderState cameraState, DeltaTracker deltaTracker, CallbackInfo ci)
-    {
-        if (FeatureToggle.TWEAK_FREE_CAMERA.getBooleanValue())
-        {
-            cameraState.smartCull = false;
-        }
-    }
 }
