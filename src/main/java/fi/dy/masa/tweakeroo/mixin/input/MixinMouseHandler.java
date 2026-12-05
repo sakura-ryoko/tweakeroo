@@ -11,6 +11,7 @@ import fi.dy.masa.tweakeroo.config.Configs;
 @Mixin(MouseHandler.class)
 public abstract class MixinMouseHandler
 {
+    // Don't listen to your IDE here.
     @ModifyVariable(method = "onScroll", ordinal = 1, at = @At("HEAD"), argsOnly = true)
     private double applyHorizontalScroll(double vertical, long argWindow, double argHorizontal, double argVertical)
     {

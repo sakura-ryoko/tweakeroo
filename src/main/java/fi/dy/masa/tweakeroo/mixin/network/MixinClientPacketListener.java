@@ -28,7 +28,6 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
 import fi.dy.masa.tweakeroo.data.DataManager;
-import fi.dy.masa.tweakeroo.data.EntityDataManager;
 import fi.dy.masa.tweakeroo.tweaks.PlacementTweaks;
 import fi.dy.masa.tweakeroo.tweaks.RenderTweaks;
 import fi.dy.masa.tweakeroo.util.MiscUtils;
@@ -104,16 +103,6 @@ public abstract class MixinClientPacketListener extends ClientCommonPacketListen
         else if (payload.type().id().getNamespace().equals("servux"))
         {
             DataManager.getInstance().setHasServuxServer(true);
-        }
-    }
-
-    @Inject(method = "handleCommands", at = @At("RETURN"))
-    private void tweakeroo_onCommandTree(CallbackInfo ci)
-    {
-        if (Configs.Generic.ENTITY_DATA_SYNC_BACKUP.getBooleanValue())
-        {
-            // when the player becomes OP, the server sends the command tree to the client
-            EntityDataManager.getInstance().resetOpCheck();
         }
     }
 

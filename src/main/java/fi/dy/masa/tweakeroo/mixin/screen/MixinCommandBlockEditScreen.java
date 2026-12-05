@@ -74,7 +74,7 @@ public abstract class MixinCommandBlockEditScreen extends AbstractCommandBlockEd
             final EditBox tf = this.textFieldName;
             final BlockPos pos = this.autoCommandBlock.getBlockPos();
 
-            Button.Builder builder = Button.builder(str, (button) ->
+            Button.Builder<?> builder = Button.builder(str, (button) ->
             {
                 String name = tf.getValue();
                 name = String.format("{\"CustomName\":\"{\\\"text\\\":\\\"%s\\\"}\"}", name);
@@ -139,19 +139,19 @@ public abstract class MixinCommandBlockEditScreen extends AbstractCommandBlockEd
     }
 
     @Override
-    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a)
+    public void extractRenderState(final @NonNull GuiGraphicsExtractor graphics)
     {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
 
         if (this.textFieldName != null)
         {
-            this.textFieldName.extractRenderState(graphics, mouseX, mouseY, a);
+            this.textFieldName.extractRenderState(graphics);
         }
 
         if (this.buttonUpdateExec != null && this.buttonUpdateExec.isHovered())
         {
             String hover = "tweakeroo.gui.button.misc.command_block.hover.update_execution";
-            RenderUtils.drawHoverText(GuiContext.fromGuiGraphics(graphics), mouseX, mouseY, Collections.singletonList(StringUtils.translate(hover)));
+            RenderUtils.drawHoverText(GuiContext.fromGuiGraphics(graphics), graphics.mouseX(), graphics.mouseY(), Collections.singletonList(StringUtils.translate(hover)));
         }
     }
 

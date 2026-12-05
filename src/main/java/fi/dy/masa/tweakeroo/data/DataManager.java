@@ -16,7 +16,6 @@ public class DataManager implements IServerListener
     private boolean hasCarpetServer;
     private boolean hasServuxServer;
     public static final Identifier CARPET_HELLO = Identifier.fromNamespaceAndPath("carpet", "hello");
-    public static final Identifier SERVUX_LITEMATIC_DATA = Identifier.fromNamespaceAndPath("servux", "litematics");
     //private IntegratedServer integratedServer;
     //private DynamicRegistryManager.Immutable registryManager = DynamicRegistryManager.EMPTY;
     private boolean hasIntegratedServer;

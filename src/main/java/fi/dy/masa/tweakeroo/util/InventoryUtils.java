@@ -17,7 +17,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
@@ -36,10 +35,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import fi.dy.masa.malilib.gui.Message;
-import fi.dy.masa.malilib.util.EquipmentUtils;
-import fi.dy.masa.malilib.util.GuiUtils;
-import fi.dy.masa.malilib.util.HandSlot;
-import fi.dy.masa.malilib.util.InfoUtils;
+import fi.dy.masa.malilib.util.*;
 import fi.dy.masa.tweakeroo.Tweakeroo;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
@@ -303,7 +299,7 @@ public class InventoryUtils
     public static void swapHotbarWithInventoryRow(Player player, int row)
     {
         AbstractContainerMenu container = player.inventoryMenu;
-        row = Mth.clamp(row, 0, 2);
+        row = MathUtils.clamp(row, 0, 2);
         int slot = row * 9 + 9;
 
         for (int hotbarSlot = 0; hotbarSlot < 9; hotbarSlot++)
@@ -1240,7 +1236,7 @@ public class InventoryUtils
         if (player == null || GuiUtils.getCurrentScreen() != null) { return; }
         AbstractContainerMenu container = player.containerMenu;
         @SuppressWarnings("deprecation")
-        Predicate<ItemStack> filter = (s) -> s.getItem().equals(Items.ELYTRA) && s.get(DataComponents.EQUIPPABLE).canBeEquippedBy(EntityTypes.PLAYER.builtInRegistryHolder()) && s.getDamageValue() < s.getMaxDamage() - 10;
+        Predicate<ItemStack> filter = (s) -> isElytraOrGlider(s) && s.get(DataComponents.EQUIPPABLE).canBeEquippedBy(EntityTypes.PLAYER.builtInRegistryHolder()) && s.getDamageValue() < s.getMaxDamage() - 10;
 
         int targetSlot = findSlotWithBestItemMatch(container, (testedStack, previousBestMatch) ->
         {
@@ -1389,6 +1385,11 @@ public class InventoryUtils
                 swapItemToEquipmentSlot(player, EquipmentSlot.CHEST, targetSlot);
             }
         }
+    }
+
+    public static boolean isElytraOrGlider(ItemStack stack)
+    {
+	    return stack.is(Items.ELYTRA) || stack.has(DataComponents.GLIDER);
     }
 
     private static double getArmorAndArmorToughnessValue(ItemStack stack, double base, EquipmentSlotGroup slot)

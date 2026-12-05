@@ -34,8 +34,10 @@ public abstract class MixinGameRenderer_disableFog_sodiumBreaks
 
     @WrapOperation(method = "extractCamera",
                    at = @At(value = "INVOKE",
-                            target = "Lnet/minecraft/client/renderer/fog/FogRenderer;setupFog(Lnet/minecraft/client/Camera;ILnet/minecraft/client/DeltaTracker;FLnet/minecraft/client/multiplayer/ClientLevel;)Lnet/minecraft/client/renderer/fog/FogData;"))
-    private FogData tweakeroo_yeetWorldFog1(FogRenderer instance, Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, Operation<FogData> original)
+                            target = "Lnet/minecraft/client/renderer/fog/FogRenderer;setupFog(Lnet/minecraft/client/Camera;ILnet/minecraft/client/DeltaTracker;FLnet/minecraft/client/multiplayer/ClientLevel;Z)Lnet/minecraft/client/renderer/fog/FogData;"
+                   )
+    )
+    private FogData tweakeroo_yeetWorldFog1(FogRenderer instance, Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, boolean shouldCreateBossFog, Operation<FogData> original)
     {
         if (Configs.Disable.DISABLE_ALL_TERRAIN_FOG.getBooleanValue())
         {
@@ -66,7 +68,7 @@ public abstract class MixinGameRenderer_disableFog_sodiumBreaks
             return fog;
         }
 
-        return original.call(instance, camera, renderDistanceInChunks, deltaTracker, darkenWorldAmount, level);
+        return original.call(instance, camera, renderDistanceInChunks, deltaTracker, darkenWorldAmount, level, shouldCreateBossFog);
     }
 
     @WrapOperation(method = "renderLevel",

@@ -2,6 +2,8 @@ package fi.dy.masa.tweakeroo.util;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.jetbrains.annotations.ApiStatus;
+
 import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -12,13 +14,13 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.stats.StatsCounter;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.ApiStatus;
+
+import fi.dy.masa.malilib.util.MathUtils;
 import fi.dy.masa.tweakeroo.Tweakeroo;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
@@ -32,6 +34,7 @@ public class CameraEntity extends LocalPlayer
     private static boolean cullChunksOriginal;
     private static boolean sprinting;
     private static boolean originalCameraWasPlayer;
+	private double originalYFix;
 
     private CameraEntity(Minecraft mc, ClientLevel world,
                          ClientPacketListener netHandler, StatsCounter stats,
@@ -60,6 +63,17 @@ public class CameraEntity extends LocalPlayer
 
         return super.getId();
     }
+
+	@Nullable
+	public Entity getOriginalCameraEntity()
+	{
+		return originalCameraEntity;
+	}
+
+	public double getOriginalY()
+	{
+		return this.originalYFix;
+	}
 
     public static void movementTick()
     {
@@ -181,7 +195,7 @@ public class CameraEntity extends LocalPlayer
     public void updateCameraRotations(float yawChange, float pitchChange)
     {
         float yaw = this.getYRot() + yawChange * 0.15F;
-        float pitch = Mth.clamp(this.getXRot() + pitchChange * 0.15F, -90F, 90F);
+        float pitch = MathUtils.clamp(this.getXRot() + pitchChange * 0.15F, -90F, 90F);
 
         this.setYRot(yaw);
         this.setXRot(pitch);
@@ -218,7 +232,8 @@ public class CameraEntity extends LocalPlayer
 
 //        Tweakeroo.LOGGER.error("CameraEntity::new() [PLAYER] eyePos [{}], pos [{}], blockPos [{}] // Velocity [{}]", eyePos.toString(), entityPos.toString(), blockPos.toShortString(), player.getVelocity().toString());
 
-        camera.setPosRaw(entityPos.x(), entityPos.y() + 0.125f, entityPos.z());
+	    camera.originalYFix = mc.player.getY();
+        camera.setPosRaw(entityPos.x(), entityPos.y() + 0.250f, entityPos.z());
         camera.setYRot(yaw);
         camera.setXRot(pitch);
         camera.setDeltaMovement(Vec3.ZERO);
@@ -262,6 +277,7 @@ public class CameraEntity extends LocalPlayer
 
 //        Tweakeroo.LOGGER.error("CameraEntity::new() [PLAYER] eyePos [{}], pos [{}], blockPos [{}] // Velocity [{}]", eyePos.toString(), entityPos.toString(), blockPos.toShortString(), player.getVelocity().toString());
 
+		camera.originalYFix = mc.player.getY();
 		camera.setPosRaw(preset.getPos().x(), preset.getPos().y(), preset.getPos().z());
 		camera.setYRot(preset.getYaw());
 		camera.setXRot(preset.getPitch());
@@ -358,9 +374,9 @@ public class CameraEntity extends LocalPlayer
             mc.setCameraEntity(originalCameraWasPlayer ? mc.player : originalCameraEntity);
             mc.smartCull = cullChunksOriginal;
 
-            final int chunkX = Mth.floor(camera.getX() / 16.0) >> 4;
-            final int chunkZ = Mth.floor(camera.getZ() / 16.0) >> 4;
-            CameraUtils.markChunksForRebuildOnDeactivation(chunkX, chunkZ);
+//            final int chunkX = Mth.floor(camera.getX() / 16.0) >> 4;
+//            final int chunkZ = Mth.floor(camera.getZ() / 16.0) >> 4;
+//            CameraUtils.markChunksForRebuildOnDeactivation(chunkX, chunkZ);
         }
 
         originalCameraEntity = null;

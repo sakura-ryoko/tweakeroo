@@ -24,11 +24,11 @@ public class MixinAttackRange
 	               at = @At(value = "INVOKE",
 	                        target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D")
 	)
-	private static double tweakeroo_overrideEntityAttackRange(LivingEntity instance, Holder<Attribute> holder, Operation<Double> original)
+	private static double tweakeroo_overrideEntityAttackRange(LivingEntity instance, Holder<Attribute> attribute, Operation<Double> original)
 	{
 		if (FeatureToggle.TWEAK_ENTITY_REACH_OVERRIDE.getBooleanValue())
 		{
-			final double orig = instance.getAttributeValue(holder);
+			final double orig = instance.getAttributeValue(attribute);
 			double adj = orig;
 			final RangedAttribute attr = ((RangedAttribute) Attributes.ENTITY_INTERACTION_RANGE.value());
 			final double maxOffset = 3.0D;
@@ -46,6 +46,6 @@ public class MixinAttackRange
 			return adj;
 		}
 
-		return original.call(instance, holder);
+		return original.call(instance, attribute);
 	}
 }

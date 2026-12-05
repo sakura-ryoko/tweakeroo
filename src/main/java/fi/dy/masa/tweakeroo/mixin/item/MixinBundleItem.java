@@ -1,6 +1,7 @@
 package fi.dy.masa.tweakeroo.mixin.item;
 
 import java.util.Optional;
+
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
@@ -9,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import fi.dy.masa.malilib.gui.GuiBase;
+import fi.dy.masa.malilib.util.input.InputUtils;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
 
@@ -21,7 +22,7 @@ public class MixinBundleItem
     {
         if (FeatureToggle.TWEAK_BUNDLE_DISPLAY.getBooleanValue() &&
             Configs.Generic.BUNDLE_DISPLAY_REQUIRE_SHIFT.getBooleanValue() &&
-            GuiBase.isShiftDown())
+            InputUtils.isShiftDown())
         {
             cir.setReturnValue(Optional.empty());
         }

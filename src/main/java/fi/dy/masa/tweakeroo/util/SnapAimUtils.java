@@ -3,6 +3,7 @@ package fi.dy.masa.tweakeroo.util;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.util.InfoUtils;
+import fi.dy.masa.malilib.util.MathUtils;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
 import fi.dy.masa.tweakeroo.renderer.RenderUtils;
@@ -81,7 +82,7 @@ public class SnapAimUtils
             if (Configs.Generic.SNAP_AIM_ONLY_CLOSE_TO_ANGLE.getBooleanValue() == false ||
                 offset <= Configs.Generic.SNAP_AIM_THRESHOLD_PITCH.getDoubleValue())
             {
-                newSnapPitch = Mth.clamp(Mth.wrapDegrees(newSnapPitch), -limit, limit);
+                newSnapPitch = MathUtils.clamp(Mth.wrapDegrees(newSnapPitch), -limit, limit);
 
                 if (lastSnapPitch != newSnapPitch)
                 {

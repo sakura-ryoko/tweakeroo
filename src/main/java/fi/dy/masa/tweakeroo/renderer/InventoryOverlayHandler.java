@@ -48,6 +48,7 @@ import fi.dy.masa.malilib.util.data.tag.CompoundData;
 import fi.dy.masa.malilib.util.game.RayTraceUtils;
 import fi.dy.masa.malilib.util.nbt.NbtInventory;
 import fi.dy.masa.malilib.util.nbt.NbtKeys;
+import fi.dy.masa.malilib.util.time.TickUtils;
 import fi.dy.masa.tweakeroo.Reference;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.data.EntityDataManager;
@@ -127,9 +128,12 @@ public class InventoryOverlayHandler implements IInventoryOverlayHandler
 
         if (!this.isEmpty())
         {
-            this.renderInventoryOverlay(ctx, this.getRenderContextNullable(),
-                                        Configs.Generic.SHULKER_DISPLAY_BACKGROUND_COLOR.getBooleanValue(),
-                                        Configs.Generic.INVENTORY_PREVIEW_VILLAGER_BG_COLOR.getBooleanValue());
+            // In case we crossed threads
+            ctx.mc().execute(() ->
+                                     this.renderInventoryOverlay(ctx, this.getRenderContextNullable(),
+                                                                 Configs.Generic.SHULKER_DISPLAY_BACKGROUND_COLOR.getBooleanValue(),
+                                                                 Configs.Generic.INVENTORY_PREVIEW_VILLAGER_BG_COLOR.getBooleanValue())
+            );
         }
 
         profiler.pop();
@@ -144,7 +148,9 @@ public class InventoryOverlayHandler implements IInventoryOverlayHandler
         Entity cameraEntity = EntityUtils.getCameraEntity();
         this.context = null;
 
-        if (mc.player == null || world == null || mc.level == null)
+        // Return null while Sprinting is detected
+        if (mc.player == null || mc.level == null ||
+            world == null || TickUtils.isSprinting())
         {
             return null;
         }
@@ -541,7 +547,6 @@ public class InventoryOverlayHandler implements IInventoryOverlayHandler
 
     public static class Refresher implements InventoryOverlayRefresher
     {
-
         @Override
         public InventoryOverlayContext onContextRefresh(InventoryOverlayContext data, Level world)
         {

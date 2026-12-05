@@ -1,12 +1,15 @@
 package fi.dy.masa.tweakeroo.renderer;
 
 import java.util.Set;
-import net.minecraft.client.Minecraft;
+import org.joml.Matrix4f;
+
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,14 +18,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import org.joml.Matrix4f;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import fi.dy.masa.malilib.config.HudAlignment;
 import fi.dy.masa.malilib.render.GuiContext;
 import fi.dy.masa.malilib.render.InventoryOverlay;
 import fi.dy.masa.malilib.render.InventoryOverlayType;
 import fi.dy.masa.malilib.util.GuiUtils;
+import fi.dy.masa.malilib.util.MathUtils;
+import fi.dy.masa.tweakeroo.Tweakeroo;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.util.SnapAimMode;
 import fi.dy.masa.tweakeroo.util.SnapAimUtils;
@@ -71,7 +74,8 @@ public class RenderUtils
             Matrix4f modelViewMatrix = new Matrix4f();
 
             modelViewMatrix.set(RenderSystem.getModelViewMatrixCopy());
-            fi.dy.masa.malilib.render.RenderUtils.drawTexturedRect(ctx, AbstractContainerScreen.INVENTORY_LOCATION, x - 1, y - 1, 7, 83, 9 * 18, 3 * 18);
+            ctx.drawTexturedRect(AbstractContainerScreen.INVENTORY_LOCATION, x - 1, y - 1, 7, 83, 9 * 18, 3 * 18);
+//            fi.dy.masa.malilib.render.RenderUtils.drawTexturedRect(ctx, AbstractContainerScreen.INVENTORY_LOCATION, x - 1, y - 1, 7, 83, 9 * 18, 3 * 18);
 
 	        ctx.drawString(textRenderer, "1", x - 10, y +  4, 0xFFFFFF);
 	        ctx.drawString(textRenderer, "2", x - 10, y + 22, 0xFFFFFF);
@@ -142,7 +146,8 @@ public class RenderUtils
         InventoryOverlay.renderInventoryStacks(ctx, type, inv, x + 8, y + 78, 9, 0,  9);
 
         int currentRow = Configs.Internal.HOTBAR_SCROLL_CURRENT_ROW.getIntegerValue();
-        fi.dy.masa.malilib.render.RenderUtils.drawOutline(ctx, x + 5, y + currentRow * 18 + 5, 9 * 18 + 4, 22, 2, 0xFFFF2020);
+        ctx.drawOutline(x + 5, y + currentRow * 18 + 5, 9 * 18 + 4, 22, 2, 0xFFFF2020);
+//        fi.dy.masa.malilib.render.RenderUtils.drawOutline(ctx, x + 5, y + currentRow * 18 + 5, 9 * 18 + 4, 22, 2, 0xFFFF2020);
     }
 
     public static float calculateLiquidFogDistance(Entity entity, float originalFog, boolean water)
@@ -150,14 +155,18 @@ public class RenderUtils
         if (entity instanceof LivingEntity living)
         {
             ItemStack head = living.getItemBySlot(EquipmentSlot.HEAD);
+            boolean hasWaterBreathing = living.hasEffect(MobEffects.WATER_BREATHING);
+            float fog = originalFog;
 
             if (head.isEmpty() == false)
             {
                 ItemEnchantments enchants = head.getEnchantments();
-                float lavaFog = (originalFog > 1.0f) ? 3.3f : 1.3f;
-                float fog = water ? (originalFog / 4) : lavaFog;
+                float lavaFog = (originalFog > 1.0f) ? 3.5f : 1.5f;
+                float waterFog = (originalFog / 4) + (hasWaterBreathing ? 10.0f : 0.0f);
                 int resp = 0;
                 int aqua = 0;
+
+                fog = water ? waterFog : lavaFog;
 
                 if (enchants.equals(ItemEnchantments.EMPTY) == false)
                 {
@@ -191,12 +200,28 @@ public class RenderUtils
                 // Gets around +40-50f with max enchants, and around +10-14f with one enchant.
                 if (water)
                 {
-                    fog = Math.max((fog / 2.8f), (originalFog / 4.4f)) + originalFog;
+                    fog = Math.max((fog / 2.5f), (originalFog / 5.0f)) + originalFog;
                 }
 
-//                Tweakeroo.LOGGER.info("calculateLiquidFogDistance: aqua [{}] resp [{}] orig: [{}] -> adjusted [{}]", aqua, resp, originalFog, fog);
+                Tweakeroo.LOGGER.info("calculateLiquidFogDistance: aqua [{}] resp [{}] orig: [{}] -> adjusted [{}]", aqua, resp, originalFog, fog);
                 return Math.max(fog, originalFog);
             }
+            else
+            {
+                if (water && hasWaterBreathing)
+                {
+                    fog += 10.0f;
+                }
+                else if (originalFog < 5.0f)
+                {
+                    fog += 2.0f;
+                }
+
+                fog *= 1.3f;
+            }
+
+            Tweakeroo.LOGGER.info("calculateLiquidFogDistance: orig: [{}] -> adjusted [{}]", originalFog, fog);
+            return Math.max(fog, originalFog);
         }
 
         return originalFog;
@@ -213,7 +238,7 @@ public class RenderUtils
 
         if (current - lastRotationChangeTime < 750)
         {
-            Minecraft mc = Minecraft.getInstance();
+//            Minecraft mc = Minecraft.getInstance();
             final int xCenter = GuiUtils.getScaledWindowWidth() / 2;
             final int yCenter = GuiUtils.getScaledWindowHeight() / 2;
             SnapAimMode mode = (SnapAimMode) Configs.Generic.SNAP_AIM_MODE.getOptionListValue();
@@ -243,7 +268,8 @@ public class RenderUtils
         int bgColor = Configs.Generic.SNAP_AIM_INDICATOR_COLOR.getIntegerValue();
 
         // Draw the main box
-        fi.dy.masa.malilib.render.RenderUtils.drawOutlinedBox(ctx, x, y, width, height, bgColor, 0xFFFFFFFF);
+        ctx.drawOutlinedBox(x, y, width, height, bgColor, 0xFFFFFFFF);
+//        fi.dy.masa.malilib.render.RenderUtils.drawOutlinedBox(ctx, x, y, width, height, bgColor, 0xFFFFFFFF);
 
         String str = Mth.wrapDegrees(snappedYaw) + "°";
 	    ctx.drawString(textRenderer, str, xCenter - textRenderer.width(str) / 2, y + height + 2, 0xFFFFFFFF, false);
@@ -260,17 +286,19 @@ public class RenderUtils
             int snapThreshOffset = (int) (width * threshold / step);
 
             // Draw the middle region
-            fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, xCenter - snapThreshOffset, y, snapThreshOffset * 2, height, 0x6050FF50);
+            ctx.drawRect(xCenter - snapThreshOffset, y, snapThreshOffset * 2, height, 0x6050FF50);
+//            fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, xCenter - snapThreshOffset, y, snapThreshOffset * 2, height, 0x6050FF50);
 
             if (threshold < (step / 2.0))
             {
-                fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, xCenter - snapThreshOffset, y, 2, height, 0xFF20FF20);
-                fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, xCenter + snapThreshOffset, y, 2, height, 0xFF20FF20);
+                ctx.drawRect(xCenter - snapThreshOffset, y, 2, height, 0xFF20FF20);
+//                fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, xCenter + snapThreshOffset, y, 2, height, 0xFF20FF20);
             }
         }
 
         // Draw the current angle indicator
-        fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, lineX, y, 2, height, 0xFFFFFFFF);
+        ctx.drawRect(lineX, y, 2, height, 0xFFFFFFFF);
+//        fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, lineX, y, 2, height, 0xFFFFFFFF);
     }
 
     private static void renderSnapAimAngleIndicatorPitch(GuiContext ctx, int xCenter, int yCenter, int width, int height)
@@ -290,7 +318,7 @@ public class RenderUtils
             snappedPitch = SnapAimUtils.calculateSnappedAngle(realPitch, step);
         }
 
-        snappedPitch = Mth.clamp(Mth.wrapDegrees(snappedPitch), -limit, limit);
+        snappedPitch = MathUtils.clamp(Mth.wrapDegrees(snappedPitch), -limit, limit);
 
         int x = xCenter - width / 2;
         int y = yCenter - height - 10;
@@ -348,7 +376,8 @@ public class RenderUtils
 
         int bgColor = Configs.Generic.SNAP_AIM_INDICATOR_COLOR.getIntegerValue();
         // Draw the main box
-        fi.dy.masa.malilib.render.RenderUtils.drawOutlinedBox(ctx, x, y, width, height, bgColor, 0xFFFFFFFF);
+        ctx.drawOutlinedBox(x, y, width, height, bgColor, 0xFFFFFFFF);
+//        fi.dy.masa.malilib.render.RenderUtils.drawOutlinedBox(ctx, x, y, width, height, bgColor, 0xFFFFFFFF);
 
         int yCenter = y + height / 2 - 1;
 
@@ -358,20 +387,25 @@ public class RenderUtils
             double threshold = Configs.Generic.SNAP_AIM_THRESHOLD_PITCH.getDoubleValue();
             int snapThreshOffset = (int) ((double) height * threshold / indicatorRange);
 
-            fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, yCenter - snapThreshOffset, width, snapThreshOffset * 2, 0x6050FF50);
+            ctx.drawRect(x, yCenter - snapThreshOffset, width, snapThreshOffset * 2, 0x6050FF50);
+//            fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, yCenter - snapThreshOffset, width, snapThreshOffset * 2, 0x6050FF50);
 
             if (threshold < (step / 2.0))
             {
-                fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, yCenter - snapThreshOffset, width, 2, 0xFF20FF20);
-                fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, yCenter + snapThreshOffset, width, 2, 0xFF20FF20);
+                ctx.drawRect(x, yCenter - snapThreshOffset, width, 2, 0xFF20FF20);
+                ctx.drawRect(x, yCenter + snapThreshOffset, width, 2, 0xFF20FF20);
+//                fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, yCenter - snapThreshOffset, width, 2, 0xFF20FF20);
+//                fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, yCenter + snapThreshOffset, width, 2, 0xFF20FF20);
             }
         }
         else if (isSnapRange == false)
         {
-            fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x + 1, yCenter - 1, width - 2, 2, 0xFFC0C0C0);
+            ctx.drawRect(x + 1, yCenter - 1, width - 2, 2, 0xFFC0C0C0);
+//            fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x + 1, yCenter - 1, width - 2, 2, 0xFFC0C0C0);
         }
 
         // Draw the current angle indicator
-        fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, lineY - 1, width, 2, 0xFFFFFFFF);
+        ctx.drawRect(x, lineY - 1, width, 2, 0xFFFFFFFF);
+//        fi.dy.masa.malilib.render.RenderUtils.drawRect(ctx, x, lineY - 1, width, 2, 0xFFFFFFFF);
     }
 }

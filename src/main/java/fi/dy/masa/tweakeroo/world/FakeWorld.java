@@ -84,7 +84,7 @@ public class FakeWorld extends Level
     )
     {
         //MutableWorldProperties properties, RegistryKey<World> registryRef, RegistryEntry<DimensionType> dimension, Supplier<Profiler> profiler, boolean isClient, boolean debugWorld, long seed, int maxChainedNeighborUpdates
-        super(properties, REGISTRY_KEY, registryManager, dimension, true, true, 0L, 0);
+        super(properties, REGISTRY_KEY, registryManager, dimension, true, 0);
         this.mc = Minecraft.getInstance();
         this.registryManager = registryManager;
         this.chunkManager = new FakeChunkManager(this, loadDistance);
@@ -155,6 +155,12 @@ public class FakeWorld extends Level
     public ChunkAccess getChunk(int chunkX, int chunkZ, @Nonnull ChunkStatus status, boolean required)
     {
         return this.getChunk(chunkX, chunkZ);
+    }
+
+    @Override
+    public Holder<Biome> getUncachedBiome(int x, int y, int z)
+    {
+        return null;
     }
 
     @Override
@@ -264,12 +270,6 @@ public class FakeWorld extends Level
         return index + (this.getMinY() >> 4);
     }
 
-    @Override
-    public @Nonnull String gatherChunkSourceStats()
-    {
-        return "Chunks[FAKE] W: " + this.getChunkSource().gatherStats();
-    }
-
 	@Override
 	public void setRespawnData(@Nonnull LevelData.RespawnData spawnPoint)
 	{
@@ -321,13 +321,6 @@ public class FakeWorld extends Level
     public @Nonnull List<? extends Player> players()
     {
         return List.of();
-    }
-
-    @Override
-    public Holder<Biome> getUncachedNoiseBiome(int var1, int var2, int var3)
-    {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     @Override

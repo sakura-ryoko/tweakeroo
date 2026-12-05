@@ -30,10 +30,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import fi.dy.masa.malilib.gui.Message;
-import fi.dy.masa.malilib.util.EquipmentUtils;
-import fi.dy.masa.malilib.util.GuiUtils;
-import fi.dy.masa.malilib.util.InfoUtils;
-import fi.dy.masa.malilib.util.MessageOutputType;
+import fi.dy.masa.malilib.util.*;
 import fi.dy.masa.malilib.util.position.PositionUtils;
 import fi.dy.masa.malilib.util.restrictions.BlockRestriction;
 import fi.dy.masa.malilib.util.restrictions.ItemRestriction;
@@ -43,6 +40,7 @@ import fi.dy.masa.tweakeroo.config.Hotkeys;
 import fi.dy.masa.tweakeroo.data.CachedTagManager;
 import fi.dy.masa.tweakeroo.mixin.block.IMixinBlockBehaviour;
 import fi.dy.masa.tweakeroo.util.*;
+import fi.dy.masa.tweakeroo.util.InventoryUtils;
 
 public class PlacementTweaks
 {
@@ -646,7 +644,7 @@ public class PlacementTweaks
                 // Carpet-Extra mod accurate block placement protocol support
                 double relX = hitVec.x - posNew.getX();
                 double x = hitVec.x;
-                int afterClickerClickCount = Mth.clamp(Configs.Generic.AFTER_CLICKER_CLICK_COUNT.getIntegerValue(), 0, 32);
+                int afterClickerClickCount = MathUtils.clamp(Configs.Generic.AFTER_CLICKER_CLICK_COUNT.getIntegerValue(), 0, 32);
 
                 if (handleAccurate && fi.dy.masa.malilib.util.game.BlockUtils.isFacingValidForDirection(stack, facing))
                 {
@@ -879,7 +877,7 @@ public class PlacementTweaks
             return InteractionResult.PASS;
         }
 
-        final int afterClickerClickCount = Mth.clamp(Configs.Generic.AFTER_CLICKER_CLICK_COUNT.getIntegerValue(), 0, 32);
+        final int afterClickerClickCount = MathUtils.clamp(Configs.Generic.AFTER_CLICKER_CLICK_COUNT.getIntegerValue(), 0, 32);
 
         Direction facing = sideIn;
         boolean flexible = FeatureToggle.TWEAK_FLEXIBLE_BLOCK_PLACEMENT.getBooleanValue();
@@ -1368,14 +1366,14 @@ public class PlacementTweaks
         AbstractContainerMenu container = player != null ? player.containerMenu : null;
 
         if (Configs.Generic.SLOT_SYNC_WORKAROUND.getBooleanValue() &&
-                FeatureToggle.TWEAK_PICK_BEFORE_PLACE.getBooleanValue() == false &&
-                container != null && container == player.inventoryMenu &&
-                (slotNumber == 45 || (slotNumber - 36) == player.getInventory().getSelectedSlot()))
+            FeatureToggle.TWEAK_PICK_BEFORE_PLACE.getBooleanValue() == false &&
+            container != null && container == player.inventoryMenu &&
+            (slotNumber == 45 || (slotNumber - 36) == player.getInventory().getSelectedSlot()))
         {
             if (mc.options.keyUse.isDown() &&
-                    (Configs.Generic.SLOT_SYNC_WORKAROUND_ALWAYS.getBooleanValue() ||
-                            FeatureToggle.TWEAK_FAST_BLOCK_PLACEMENT.getBooleanValue() ||
-                            FeatureToggle.TWEAK_FAST_RIGHT_CLICK.getBooleanValue()))
+                (Configs.Generic.SLOT_SYNC_WORKAROUND_ALWAYS.getBooleanValue() ||
+                FeatureToggle.TWEAK_FAST_BLOCK_PLACEMENT.getBooleanValue() ||
+                FeatureToggle.TWEAK_FAST_RIGHT_CLICK.getBooleanValue()))
             {
                 return true;
             }

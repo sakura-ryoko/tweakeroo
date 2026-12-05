@@ -17,9 +17,9 @@ import fi.dy.masa.tweakeroo.config.Configs;
 @Mixin(value = ClientLevel.class, priority = 1005)
 public abstract class MixinClientLevel_disableWeatherEffects extends Level
 {
-	protected MixinClientLevel_disableWeatherEffects(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, boolean isDebug, long biomeZoomSeed, int maxChainedNeighborUpdates)
+	protected MixinClientLevel_disableWeatherEffects(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, int maxChainedNeighborUpdates)
 	{
-		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, isDebug, biomeZoomSeed, maxChainedNeighborUpdates);
+		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, maxChainedNeighborUpdates);
 	}
 
 	@Inject(method = "tickWeatherEffects", at = @At("HEAD"), cancellable = true)

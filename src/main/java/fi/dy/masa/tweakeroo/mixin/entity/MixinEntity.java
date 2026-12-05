@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import fi.dy.masa.malilib.util.MathUtils;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
 import fi.dy.masa.tweakeroo.config.Hotkeys;
@@ -67,7 +68,7 @@ public abstract class MixinEntity
                 int pitchLimit = Configs.Generic.SNAP_AIM_PITCH_OVERSHOOT.getBooleanValue() ? 180 : 90;
 
                 this.cameraYaw += xo * 0.15D;
-                this.cameraPitch = net.minecraft.util.Mth.clamp(this.cameraPitch + yo * 0.15D, -pitchLimit, pitchLimit);
+                this.cameraPitch = MathUtils.clamp(this.cameraPitch + yo * 0.15D, -pitchLimit, pitchLimit);
 
                 CameraUtils.setCameraYaw((float) this.cameraYaw);
                 CameraUtils.setCameraPitch((float) this.cameraPitch);
@@ -156,7 +157,7 @@ public abstract class MixinEntity
 
         if (updatePitch)
         {
-            this.lastFreePitch = net.minecraft.util.Mth.clamp(this.lastFreePitch + pitchChange * 0.15D, -pitchLimit, pitchLimit);
+            this.lastFreePitch = MathUtils.clamp(this.lastFreePitch + pitchChange * 0.15D, -pitchLimit, pitchLimit);
         }
     }
 }

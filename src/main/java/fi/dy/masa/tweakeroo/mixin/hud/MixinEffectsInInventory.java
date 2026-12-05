@@ -16,7 +16,7 @@ import fi.dy.masa.tweakeroo.config.Configs;
 public abstract class MixinEffectsInInventory
 {
     @Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
-    private void tweakeroo_disableStatusEffectRendering1(GuiGraphicsExtractor graphics, Collection<MobEffectInstance> activeEffects, int x0, int yStep, int mouseX, int mouseY, int maxWidth, CallbackInfo ci)
+    private void tweakeroo_disableStatusEffectRendering1(GuiGraphicsExtractor graphics, Collection<MobEffectInstance> activeEffects, int x0, int yStep, int maxWidth, CallbackInfo ci)
     {
         if (Configs.Disable.DISABLE_INVENTORY_EFFECTS.getBooleanValue())
         {

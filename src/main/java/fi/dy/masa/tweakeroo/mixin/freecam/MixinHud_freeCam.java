@@ -1,6 +1,5 @@
 package fi.dy.masa.tweakeroo.mixin.freecam;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -32,7 +31,7 @@ public abstract class MixinHud_freeCam
 	}
 
 	@Inject(method = "extractItemHotbar", at = @At("HEAD"), cancellable = true)
-	public void tweakeroo_overrideHotbarRendering(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci)
+	public void tweakeroo_overrideHotbarRendering(GuiGraphicsExtractor graphics, CallbackInfo ci)
 	{
 		// This turns off rendering of the hotbar
 		if (FeatureToggle.TWEAK_FREE_CAMERA.getBooleanValue() &&

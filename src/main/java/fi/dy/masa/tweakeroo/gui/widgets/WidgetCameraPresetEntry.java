@@ -1,20 +1,21 @@
 package fi.dy.masa.tweakeroo.gui.widgets;
 
 import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.entity.Entity;
+
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiTextInputFeedback;
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
-import fi.dy.masa.malilib.gui.button.IButtonActionListener;
+import fi.dy.masa.malilib.gui.button.IButtonActionHandler;
 import fi.dy.masa.malilib.gui.widgets.WidgetListEntryBase;
 import fi.dy.masa.malilib.interfaces.IStringConsumerFeedback;
 import fi.dy.masa.malilib.render.GuiContext;
-import fi.dy.masa.malilib.render.RenderUtils;
 import fi.dy.masa.malilib.util.InfoUtils;
 import fi.dy.masa.malilib.util.StringUtils;
 import fi.dy.masa.malilib.util.input.ScanCodes;
@@ -44,31 +45,31 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 
 		y += 8;
 		int posX = x + width - 2;
-		posX -= this.addButton(posX, y, ButtonListener.Type.REMOVE);
-		posX -= this.addButton(posX, y, ButtonListener.Type.SET_HERE);
-		posX -= this.addButton(posX, y, ButtonListener.Type.RENAME);
-		posX -= this.addButton(posX, y, ButtonListener.Type.RECALL);
+		posX -= this.addButton(posX, y, Type.REMOVE);
+		posX -= this.addButton(posX, y, Type.SET_HERE);
+		posX -= this.addButton(posX, y, Type.RENAME);
+		posX -= this.addButton(posX, y, Type.RECALL);
 		this.buttonsStartX = posX;
 	}
 
-	protected int addButton(int x, int y, ButtonListener.Type type)
+	protected int addButton(int x, int y, Type type)
 	{
 		ButtonGeneric button = new ButtonGeneric(x, y, -1, true, type.getDisplayName());
 		this.addButton(button, new ButtonListener(type, this));
 
-		if (type == ButtonListener.Type.RECALL)
+		if (type == Type.RECALL)
 		{
 			button.setHoverStrings("tweakeroo.gui.button.hover.preset_entry.recall");
 		}
-//		else if (type == ButtonListener.Type.RENAME)
+//		else if (type == Type.RENAME)
 //		{
 //			button.setHoverStrings("tweakeroo.gui.button.hover.preset_entry.rename");
 //		}
-//		else if (type == ButtonListener.Type.SET_HERE)
+//		else if (type == Type.SET_HERE)
 //		{
 //			button.setHoverStrings("tweakeroo.gui.button.hover.preset_entry.set_here");
 //		}
-//		else if (type == ButtonListener.Type.REMOVE)
+//		else if (type == Type.REMOVE)
 //		{
 //			button.setHoverStrings("tweakeroo.gui.button.hover.preset_entry.remove");
 //		}
@@ -95,56 +96,58 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 	}
 
 	@Override
-	public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+	public void render(GuiContext ctx, boolean selected)
 	{
 		boolean presetSelected = CameraPresetManager.getInstance().getSelectedPreset() == this.entry;
 		int y = this.y + 7;
 
 		// Draw a lighter background for the hovered and the selected entry
-		if (selected || presetSelected || this.isMouseOver(mouseX, mouseY))
+		if (selected || presetSelected || this.isMouseOver(ctx.mouseX(), ctx.mouseY()))
 		{
-			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x70FFFFFF);
+			ctx.drawRect(this.x, y, this.width, this.height, 0x70FFFFFF);
+//			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x70FFFFFF);
 		}
 		else if (this.isOdd)
 		{
-			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x20FFFFFF);
+			ctx.drawRect(this.x, y, this.width, this.height, 0x20FFFFFF);
+//			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x20FFFFFF);
 		}
 		// Draw a slightly lighter background for even entries
 		else
 		{
-			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x50FFFFFF);
+			ctx.drawRect(this.x, y, this.width, this.height, 0x50FFFFFF);
+//			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x50FFFFFF);
 		}
 
 		if (presetSelected)
 		{
-			RenderUtils.drawOutline(ctx, this.x, y, this.width, this.height, 0xFFE0E0E0);
+			ctx.drawRect(this.x, y, this.width, this.height, 0xFFE0E0E0);
+//			RenderUtils.drawOutline(ctx, this.x, y, this.width, this.height, 0xFFE0E0E0);
 		}
 
 		String line = this.preset.toShortStringStyled();
 		this.drawString(ctx, this.x + 4, y + 7, 0xFFFFFFFF, line);
-		super.render(ctx, mouseX, mouseY, selected);
+		super.render(ctx, selected);
 	}
 
 	@Override
-	public void postRenderHovered(GuiContext ctx, int mouseX, int mouseY, boolean selected)
+	public void postRenderHovered(GuiContext ctx, boolean selected)
 	{
-		super.postRenderHovered(ctx, mouseX, mouseY, selected);
+		super.postRenderHovered(ctx, selected);
 
-		if (mouseX >= this.x && mouseX < this.buttonsStartX && mouseY >= this.y && mouseY <= this.y + this.height)
+		if (ctx.mouseX() >= this.x && ctx.mouseY() < this.buttonsStartX && ctx.mouseY() >= this.y && ctx.mouseY() <= this.y + this.height)
 		{
-			RenderUtils.drawHoverText(ctx, mouseX, mouseY, this.hoverLines);
+			ctx.drawHoverText(ctx.mouseX(), ctx.mouseY(), this.hoverLines);
+//			RenderUtils.drawHoverText(ctx, mouseX, mouseY, this.hoverLines);
 		}
 	}
 
-	private record ButtonListener(Type type, WidgetCameraPresetEntry widget) implements IButtonActionListener
+	private record ButtonListener(Type type, WidgetCameraPresetEntry widget) implements IButtonActionHandler
 	{
 		@Override
-		public void actionPerformedWithButton(ButtonBase button, int mouseButton)
+		public boolean handleAction(ButtonBase button, int mouseButton)
 		{
-			if (this.widget.preset == null)
-			{
-				return;
-			}
+			if (this.widget.preset == null) { return false; }
 			Minecraft mc = Minecraft.getInstance();
 
 			if (this.type == Type.RECALL)
@@ -193,32 +196,34 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 				CameraPresetManager.getInstance().remove(this.widget.preset.getId());
 				this.widget.parent.refreshEntries();
 			}
+
+			return false;
+		}
+	}
+
+	public enum Type
+	{
+		RECALL      ("tweakeroo.gui.button.preset_entry.recall"),
+		RENAME      ("tweakeroo.gui.button.preset_entry.rename"),
+		SET_HERE    ("tweakeroo.gui.button.preset_entry.set_here"),
+		REMOVE      ("tweakeroo.gui.button.preset_entry.remove"),
+		;
+
+		private final String translationKey;
+
+		Type(String translationKey)
+		{
+			this.translationKey = translationKey;
 		}
 
-		public enum Type
+		public String getTranslationKey()
 		{
-			RECALL("tweakeroo.gui.button.preset_entry.recall"),
-			RENAME("tweakeroo.gui.button.preset_entry.rename"),
-			SET_HERE("tweakeroo.gui.button.preset_entry.set_here"),
-			REMOVE("tweakeroo.gui.button.preset_entry.remove"),
-			;
+			return this.translationKey;
+		}
 
-			private final String translationKey;
-
-			Type(String translationKey)
-			{
-				this.translationKey = translationKey;
-			}
-
-			public String getTranslationKey()
-			{
-				return this.translationKey;
-			}
-
-			public String getDisplayName(Object... args)
-			{
-				return StringUtils.translate(this.getTranslationKey(), args);
-			}
+		public String getDisplayName(Object... args)
+		{
+			return StringUtils.translate(this.getTranslationKey(), args);
 		}
 	}
 

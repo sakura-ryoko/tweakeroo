@@ -25,7 +25,6 @@ import net.minecraft.network.chat.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -63,6 +62,7 @@ import net.minecraft.world.phys.Vec3;
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.util.FileUtils;
 import fi.dy.masa.malilib.util.InfoUtils;
+import fi.dy.masa.malilib.util.MathUtils;
 import fi.dy.masa.malilib.util.StringUtils;
 import fi.dy.masa.malilib.util.position.PositionUtils;
 import fi.dy.masa.malilib.util.time.TickUtils;
@@ -186,7 +186,7 @@ public class MiscUtils
                 current = 0.0;
             }
 
-            current = Mth.clamp(current + rampAmount, -1.0, 1.0);
+            current = MathUtils.clamp(current + rampAmount, -1.0, 1.0);
         }
         else
         {

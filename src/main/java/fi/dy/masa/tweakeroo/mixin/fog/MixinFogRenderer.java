@@ -45,7 +45,9 @@ public class MixinFogRenderer
 
     @WrapOperation(method = "setupFog",
                    at = @At(value = "INVOKE",
-                     target = "Lnet/minecraft/util/Mth;clamp(FFF)F"))
+                     target = "Ljava/lang/Math;clamp(FFF)F"
+                   )
+    )
     private float tweakeroo_tweakRenderDistanceFog_StartDiff(float value, float min, float max, Operation<Float> original)
     {
         if (Configs.Disable.DISABLE_RENDER_DISTANCE_FOG.getBooleanValue())

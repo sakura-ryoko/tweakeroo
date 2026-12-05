@@ -1,11 +1,17 @@
 package fi.dy.masa.tweakeroo.gui;
 
 import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+
 import fi.dy.masa.malilib.gui.GuiListBase;
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
-import fi.dy.masa.malilib.gui.button.IButtonActionListener;
+import fi.dy.masa.malilib.gui.button.IButtonActionHandler;
 import fi.dy.masa.malilib.gui.interfaces.ISelectionListener;
 import fi.dy.masa.malilib.util.InfoUtils;
 import fi.dy.masa.malilib.util.StringUtils;
@@ -14,10 +20,6 @@ import fi.dy.masa.tweakeroo.gui.widgets.WidgetCameraPresetEntry;
 import fi.dy.masa.tweakeroo.gui.widgets.WidgetCameraPresetList;
 import fi.dy.masa.tweakeroo.util.CameraPreset;
 import fi.dy.masa.tweakeroo.util.CameraUtils;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
 
 public class GuiCameraPresetEditor  extends GuiListBase<CameraPreset, WidgetCameraPresetEntry, WidgetCameraPresetList>
 									implements ISelectionListener<CameraPreset>
@@ -62,17 +64,17 @@ public class GuiCameraPresetEditor  extends GuiListBase<CameraPreset, WidgetCame
 		int x = 12;
 		int y = 24;
 
-		x += this.createButton(x, y, -1, ButtonListener.Type.SHOW) + 4;
+		x += this.createButton(x, y, -1, Type.SHOW) + 4;
 
 		int posX = this.getBrowserWidth() - 22;
-		posX -= ButtonListener.Type.CLEAR.getDisplayName().length() + 15;
-		posX -= this.createButton(posX, y, -1, ButtonListener.Type.CLEAR) + 4;
-		posX -= ButtonListener.Type.CREATE.getDisplayName().length() + 15;
-		posX -= this.createButton(posX, y, -1, ButtonListener.Type.CREATE) + 4;
+		posX -= Type.CLEAR.getDisplayName().length() + 15;
+		posX -= this.createButton(posX, y, -1, Type.CLEAR) + 4;
+		posX -= Type.CREATE.getDisplayName().length() + 15;
+		posX -= this.createButton(posX, y, -1, Type.CREATE) + 4;
 		y += 22;
 	}
 
-	private int createButton(int x, int y, int width, ButtonListener.Type type)
+	private int createButton(int x, int y, int width, Type type)
 	{
 		ButtonListener listener = new ButtonListener(type, this);
 		String dimStr = this.showAll ?
@@ -87,15 +89,15 @@ public class GuiCameraPresetEditor  extends GuiListBase<CameraPreset, WidgetCame
 
 		ButtonGeneric button = new ButtonGeneric(x, y, width, 20, label);
 
-		if (type == ButtonListener.Type.SHOW)
+		if (type == Type.SHOW)
 		{
 			button.setHoverStrings("tweakeroo.gui.button.hover.preset_gui.show");
 		}
-//		else if (type == ButtonListener.Type.CREATE)
+//		else if (type == Type.CREATE)
 //		{
 //			button.setHoverStrings("tweakeroo.gui.button.hover.preset_gui.create");
 //		}
-//		else if (type == ButtonListener.Type.CLEAR)
+//		else if (type == Type.CLEAR)
 //		{
 //			button.setHoverStrings("tweakeroo.gui.button.hover.preset_gui.clear");
 //		}
@@ -138,19 +140,10 @@ public class GuiCameraPresetEditor  extends GuiListBase<CameraPreset, WidgetCame
 		CameraPresetManager.getInstance().setSelectedPreset(old == entry ? null : entry);
 	}
 
-	private static class ButtonListener implements IButtonActionListener
+	private record ButtonListener(Type type, GuiCameraPresetEditor parent) implements IButtonActionHandler
 	{
-		private final GuiCameraPresetEditor parent;
-		private final Type type;
-
-		public ButtonListener(Type type, GuiCameraPresetEditor parent)
-		{
-			this.type = type;
-			this.parent = parent;
-		}
-
 		@Override
-		public void actionPerformedWithButton(ButtonBase button, int mouseButton)
+		public boolean handleAction(ButtonBase button, int mouseButton)
 		{
 			if (this.type == Type.SHOW)
 			{
@@ -179,7 +172,7 @@ public class GuiCameraPresetEditor  extends GuiListBase<CameraPreset, WidgetCame
 					ResourceKey<Level> dimKey = mc.level.dimension();
 
 					final int id = CameraPresetManager.getInstance().getNextId(-1);
-					String name = "Preset "+id;
+					String name = "Preset " + id;
 					CameraPreset newPreset = new CameraPreset(id, name, dimKey.identifier(), camera.position(), camera.getYRot(), camera.getXRot());
 
 					if (CameraUtils.addPreset(newPreset))
@@ -199,31 +192,33 @@ public class GuiCameraPresetEditor  extends GuiListBase<CameraPreset, WidgetCame
 			}
 
 			this.parent.initGui();  // Re-Create
+
+			return false;
+		}
+	}
+
+	public enum Type
+	{
+		SHOW    ("tweakeroo.gui.button.preset_gui.show"),
+		CLEAR   ("tweakeroo.gui.button.preset_gui.clear"),
+		CREATE  ("tweakeroo.gui.button.preset_gui.create"),
+		;
+
+		private final String translationKey;
+
+		Type(String translationKey)
+		{
+			this.translationKey = translationKey;
 		}
 
-		public enum Type
+		public String getTranslationKey()
 		{
-			SHOW    ("tweakeroo.gui.button.preset_gui.show"),
-			CLEAR   ("tweakeroo.gui.button.preset_gui.clear"),
-			CREATE  ("tweakeroo.gui.button.preset_gui.create"),
-			;
+			return this.translationKey;
+		}
 
-			private final String translationKey;
-
-			Type(String translationKey)
-			{
-				this.translationKey = translationKey;
-			}
-
-			public String getTranslationKey()
-			{
-				return this.translationKey;
-			}
-
-			public String getDisplayName(Object... args)
-			{
-				return StringUtils.translate(this.getTranslationKey(), args);
-			}
+		public String getDisplayName(Object... args)
+		{
+			return StringUtils.translate(this.getTranslationKey(), args);
 		}
 	}
 }

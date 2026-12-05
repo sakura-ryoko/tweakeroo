@@ -50,8 +50,8 @@ public abstract class MixinLocalPlayer_elytraSwap extends AbstractClientPlayer
 			{
 				if (FeatureToggle.TWEAK_AUTO_SWITCH_ELYTRA.getBooleanValue())
 				{
-					if (!this.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA) ||
-							this.getItemBySlot(EquipmentSlot.CHEST).getDamageValue() > this.getItemBySlot(EquipmentSlot.CHEST).getMaxDamage() - 10)
+					if (!InventoryUtils.isElytraOrGlider(this.getItemBySlot(EquipmentSlot.CHEST)) ||
+                        this.getItemBySlot(EquipmentSlot.CHEST).getDamageValue() > this.getItemBySlot(EquipmentSlot.CHEST).getMaxDamage() - 10)
 					{
 						this.autoSwitchElytraChestplate = this.getItemBySlot(EquipmentSlot.CHEST).copy();
 						InventoryUtils.equipBestElytra(this);
@@ -96,9 +96,9 @@ public abstract class MixinLocalPlayer_elytraSwap extends AbstractClientPlayer
 			{
 				if (FeatureToggle.TWEAK_AUTO_SWITCH_ELYTRA.getBooleanValue())
 				{
-					if (this.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA))
+					if (InventoryUtils.isElytraOrGlider(this.getItemBySlot(EquipmentSlot.CHEST)))
 					{
-						if (!this.autoSwitchElytraChestplate.isEmpty() && !this.autoSwitchElytraChestplate.is(Items.ELYTRA))
+						if (!this.autoSwitchElytraChestplate.isEmpty() && !InventoryUtils.isElytraOrGlider(this.autoSwitchElytraChestplate))
 						{
 							if (this.inventoryMenu.getCarried().isEmpty())
 							{

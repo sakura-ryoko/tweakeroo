@@ -23,6 +23,7 @@ public class CameraUtils
     private static float cameraYaw;
     private static float cameraPitch;
     private static boolean freeCameraSpectator;
+	private static boolean freeCameraScrollFix;
 
     public static void setFreeCameraSpectator(boolean isSpectator)
     {
@@ -34,7 +35,17 @@ public class CameraUtils
         return freeCameraSpectator;
     }
 
-    public static boolean shouldPreventPlayerInputs()
+	public static void setFreeCameraScrollFix(boolean toggle)
+	{
+		freeCameraScrollFix = toggle;
+	}
+
+	public static boolean getFreeCameraScrollFix()
+	{
+		return freeCameraScrollFix;
+	}
+
+	public static boolean shouldPreventPlayerInputs()
     {
         return FeatureToggle.TWEAK_FREE_CAMERA.getBooleanValue() &&
                Configs.Generic.FREE_CAMERA_PLAYER_INPUTS.getBooleanValue() == false;

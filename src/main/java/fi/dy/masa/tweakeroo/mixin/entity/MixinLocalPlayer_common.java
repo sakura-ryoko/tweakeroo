@@ -33,11 +33,8 @@ public abstract class MixinLocalPlayer_common extends AbstractClientPlayer
     @Shadow protected int sprintTriggerTime;
     @Shadow public float oPortalEffectIntensity;
     @Shadow public float portalEffectIntensity;
-
-    @Shadow
-    public abstract boolean isUnderWater();
-    @Shadow
-    protected abstract boolean isSprintingPossible(final boolean allowedInShallowWater);
+    @Shadow public abstract boolean isUnderWater();
+    @Shadow protected abstract boolean isSprintingPossible(final boolean allowedInShallowWater);
 
     @Unique private float realNauseaIntensity;
 
@@ -113,10 +110,6 @@ public abstract class MixinLocalPlayer_common extends AbstractClientPlayer
     }
 
     @Inject(method = "aiStep",
-            /*
-            slice = @Slice(from = @At(value = "FIELD",
-                                      target = "Lnet/minecraft/client/option/GameOptions;sprintKey:Lnet/minecraft/client/option/KeyBinding;")),
-             */
             at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, ordinal = 2, shift = At.Shift.AFTER,
                      target = "Lnet/minecraft/client/player/LocalPlayer;sprintTriggerTime:I"))
     private void tweakeroo_disableDoubleTapSprint(CallbackInfo ci)

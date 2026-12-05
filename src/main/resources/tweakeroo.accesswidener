@@ -4,3 +4,4 @@ accessible class net/minecraft/client/gui/Hud$ContextualInfo
 accessible class net/minecraft/client/OptionInstance$ValueSet
 accessible class net/minecraft/client/OptionInstance$SliderableValueSet
 accessible field net/minecraft/world/level/block/Block builtInRegistryHolder Lnet/minecraft/core/Holder$Reference;
+accessible method net/minecraft/client/renderer/entity/EntityRenderer finalizeRenderState (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/entity/state/EntityRenderState;)V
