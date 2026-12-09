@@ -133,7 +133,7 @@ public class MiscUtils
                                                               double rampAmount,
                                                               double decelerationFactor)
     {
-        var presses = Minecraft.getInstance().player.input.keyPresses;
+        var presses = CameraUtils.getRealInput(Minecraft.getInstance().player).keyPresses;
         int forward = 0;
         int vertical = 0;
         int strafe = 0;
