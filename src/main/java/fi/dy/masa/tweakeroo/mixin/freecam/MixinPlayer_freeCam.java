@@ -26,17 +26,10 @@ public abstract class MixinPlayer_freeCam extends Avatar
     private void tweakeroo_overrideIsSpectator(CallbackInfoReturnable<Boolean> cir)
     {
         if (FeatureToggle.TWEAK_FREE_CAMERA.getBooleanValue() &&
-//            CameraUtils.getFreeCameraSpectator() &&
+            CameraUtils.getFreeCameraSpectator() &&
             (Player) (Object) this instanceof LocalPlayer)
         {
-            if (CameraUtils.getFreeCameraScrollFix())
-            {
-                cir.setReturnValue(false);
-            }
-            else
-            {
-                cir.setReturnValue(true);
-            }
+            cir.setReturnValue(true);
         }
     }
 }
