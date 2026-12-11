@@ -69,7 +69,7 @@ public class CameraEntity extends LocalPlayer
 
         if (camera != null && Configs.Generic.FREE_CAMERA_PLAYER_MOVEMENT.getBooleanValue() == false)
         {
-            var presses = Minecraft.getInstance().player.input.keyPresses;
+            var presses = CameraUtils.getRealInput(Minecraft.getInstance().player).keyPresses;
 
             camera.updateLastTickPosition();
 
