@@ -203,7 +203,7 @@ public class RenderUtils
                     fog = Math.max((fog / 2.5f), (originalFog / 5.0f)) + originalFog;
                 }
 
-                Tweakeroo.LOGGER.info("calculateLiquidFogDistance: aqua [{}] resp [{}] orig: [{}] -> adjusted [{}]", aqua, resp, originalFog, fog);
+//                Tweakeroo.LOGGER.info("calculateLiquidFogDistance: aqua [{}] resp [{}] orig: [{}] -> adjusted [{}]", aqua, resp, originalFog, fog);
                 return Math.max(fog, originalFog);
             }
             else
@@ -220,7 +220,7 @@ public class RenderUtils
                 fog *= 1.3f;
             }
 
-            Tweakeroo.LOGGER.info("calculateLiquidFogDistance: orig: [{}] -> adjusted [{}]", originalFog, fog);
+//            Tweakeroo.LOGGER.info("calculateLiquidFogDistance: orig: [{}] -> adjusted [{}]", originalFog, fog);
             return Math.max(fog, originalFog);
         }
 
