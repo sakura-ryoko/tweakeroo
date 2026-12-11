@@ -34,7 +34,6 @@ public class CameraEntity extends LocalPlayer
     private static boolean cullChunksOriginal;
     private static boolean sprinting;
     private static boolean originalCameraWasPlayer;
-	private double originalYFix;
 
     private CameraEntity(Minecraft mc, ClientLevel world,
                          ClientPacketListener netHandler, StatsCounter stats,
@@ -63,17 +62,6 @@ public class CameraEntity extends LocalPlayer
 
         return super.getId();
     }
-
-	@Nullable
-	public Entity getOriginalCameraEntity()
-	{
-		return originalCameraEntity;
-	}
-
-	public double getOriginalY()
-	{
-		return this.originalYFix;
-	}
 
     public static void movementTick()
     {
@@ -232,7 +220,6 @@ public class CameraEntity extends LocalPlayer
 
 //        Tweakeroo.LOGGER.error("CameraEntity::new() [PLAYER] eyePos [{}], pos [{}], blockPos [{}] // Velocity [{}]", eyePos.toString(), entityPos.toString(), blockPos.toShortString(), player.getVelocity().toString());
 
-	    camera.originalYFix = mc.player.getY();
         camera.setPosRaw(entityPos.x(), entityPos.y() + 0.250f, entityPos.z());
         camera.setYRot(yaw);
         camera.setXRot(pitch);
@@ -277,7 +264,6 @@ public class CameraEntity extends LocalPlayer
 
 //        Tweakeroo.LOGGER.error("CameraEntity::new() [PLAYER] eyePos [{}], pos [{}], blockPos [{}] // Velocity [{}]", eyePos.toString(), entityPos.toString(), blockPos.toShortString(), player.getVelocity().toString());
 
-		camera.originalYFix = mc.player.getY();
 		camera.setPosRaw(preset.getPos().x(), preset.getPos().y(), preset.getPos().z());
 		camera.setYRot(preset.getYaw());
 		camera.setXRot(preset.getPitch());
