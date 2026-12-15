@@ -179,7 +179,7 @@ public class GuiConfigs extends GuiConfigsBase implements IConfigGuiAllTab
 
             this.parent.initGui();
 
-            return false;
+            return true;
         }
     }
 

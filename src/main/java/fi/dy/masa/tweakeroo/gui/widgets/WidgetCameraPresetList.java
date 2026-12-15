@@ -35,7 +35,6 @@ public class WidgetCameraPresetList extends WidgetListBase<CameraPreset, WidgetC
 		super(x, y, width, height, parent);
 		this.parent = parent;
 		this.widgetSearchBar = new WidgetSearchBar(x + 2, y + 8, width - 14, 14, 0, MaLiLibIcons.SEARCH, LeftRight.LEFT);
-//		this.widgetSearchBar.setZLevel(1);
 		this.dimKey = dimKey;
 		this.browserEntriesOffsetY = 17;
 		this.browserEntryHeight = 22;

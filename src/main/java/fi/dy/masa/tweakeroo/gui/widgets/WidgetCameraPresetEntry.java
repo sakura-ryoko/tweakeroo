@@ -173,6 +173,8 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 					InfoUtils.showGuiMessage(Message.MessageType.ERROR, "tweakeroo.message.free_cam.preset_wrong_dimension",
 					                         String.format("%02d", preset.getId()), preset.getName());
 				}
+
+				return true;
 			}
 			else if (this.type == Type.RENAME)
 			{
@@ -180,6 +182,7 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 				String name = this.widget.preset.getName();
 				PresetRenamer renamer = new PresetRenamer(this.widget.preset, this.widget);
 				GuiBase.openGui(new GuiTextInputFeedback(60, title, name, this.widget.parent.getPresetEditorGui(), renamer));
+				return true;
 			}
 			else if (this.type == Type.SET_HERE)
 			{
@@ -189,12 +192,14 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 					this.widget.preset.setPos(camera.position(), camera.getYRot(), camera.getXRot());
 					CameraPresetManager.getInstance().update(this.widget.preset);
 					this.widget.parent.refreshEntries();
+					return true;
 				}
 			}
 			else if (this.type == Type.REMOVE)
 			{
 				CameraPresetManager.getInstance().remove(this.widget.preset.getId());
 				this.widget.parent.refreshEntries();
+				return true;
 			}
 
 			return false;

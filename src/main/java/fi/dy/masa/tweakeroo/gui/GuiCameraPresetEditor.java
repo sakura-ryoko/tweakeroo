@@ -193,7 +193,7 @@ public class GuiCameraPresetEditor  extends GuiListBase<CameraPreset, WidgetCame
 
 			this.parent.initGui();  // Re-Create
 
-			return false;
+			return true;
 		}
 	}
 
