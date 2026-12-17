@@ -5,6 +5,8 @@ import javax.annotation.Nullable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.ClientInput;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
@@ -38,6 +40,16 @@ public class CameraUtils
     public static float getCameraYaw()
     {
         return net.minecraft.util.Mth.wrapDegrees(cameraYaw);
+    }
+
+    public static ClientInput getRealInput(LocalPlayer player)
+    {
+        if (player.input instanceof DummyMovementInput dummy && dummy.getRealInput() != null)
+        {
+            return dummy.getRealInput();
+        }
+
+        return player.input;
     }
 
     public static float getCameraPitch()
