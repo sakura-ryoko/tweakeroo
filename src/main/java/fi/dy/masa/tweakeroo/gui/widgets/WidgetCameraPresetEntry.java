@@ -102,7 +102,7 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 		int y = this.y + 7;
 
 		// Draw a lighter background for the hovered and the selected entry
-		if (selected || presetSelected || this.isMouseOver(ctx.mouseX(), ctx.mouseY()))
+		if (selected || this.isSelected() || presetSelected || this.isMouseOver(ctx.mouseX(), ctx.mouseY()))
 		{
 			ctx.drawRect(this.x, y, this.width, this.height, 0x70FFFFFF);
 //			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x70FFFFFF);
@@ -119,7 +119,7 @@ public class WidgetCameraPresetEntry extends WidgetListEntryBase<CameraPreset>
 //			RenderUtils.drawRect(ctx, this.x, y, this.width, this.height, 0x50FFFFFF);
 		}
 
-		if (presetSelected)
+		if (presetSelected || this.isSelected())
 		{
 			ctx.drawRect(this.x, y, this.width, this.height, 0xFFE0E0E0);
 //			RenderUtils.drawOutline(ctx, this.x, y, this.width, this.height, 0xFFE0E0E0);
