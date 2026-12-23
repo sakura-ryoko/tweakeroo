@@ -179,15 +179,24 @@ public class WorldLoadListener implements IWorldLoadListener
 	{
 		Path saveDir = getCurrentConfigDirectory();
 
-		if (!Files.exists(saveDir))
+		if (!Files.exists(saveDir) || !Files.isDirectory(saveDir))
 		{
+			if (Files.exists(saveDir))
+			{
+				FileUtils.delete(saveDir);
+			}
+
 			FileUtils.createDirectoriesIfMissing(saveDir);
-			//Tweakeroo.debugLog("getCurrentStorageFile(): Creating directory '{}'.", saveDir.toAbsolutePath());
 		}
 
 		if (!Files.isDirectory(saveDir))
 		{
 			Tweakeroo.LOGGER.warn("getCurrentStorageFile(): Failed to create the config directory '{}'", saveDir.toAbsolutePath());
+		}
+
+		if (!Files.isWritable(saveDir))
+		{
+			Tweakeroo.LOGGER.warn("getCurrentStorageFile(): Config directory '{}' is not writable", saveDir.toAbsolutePath());
 		}
 
 		return saveDir.resolve(StringUtils.getStorageFileName(globalData, "", ".json", Reference.MOD_ID + "_default"));
