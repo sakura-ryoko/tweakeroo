@@ -664,7 +664,7 @@ public class CameraPresetManager
 				// Empty / Invalid
 			}
 		}
-		catch(Exception err)
+		catch (Exception err)
 		{
 			Tweakeroo.LOGGER.error("CameraPresetCache#fromJson(): Exception deserializing Camera Presets; {}", err.getLocalizedMessage());
 		}

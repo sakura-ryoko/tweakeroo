@@ -66,15 +66,15 @@ public class CameraEntity extends LocalPlayer
 
         if (camera != null && Configs.Generic.FREE_CAMERA_PLAYER_MOVEMENT.getBooleanValue() == false)
         {
-            Options options = Minecraft.getInstance().options;
+            var presses = CameraUtils.getRealInput(Minecraft.getInstance().player).keyPresses;
 
             camera.updateLastTickPosition();
 
-            if (options.keySprint.isDown())
+            if (presses.sprint())
             {
                 sprinting = true;
             }
-            else if (options.keyUp.isDown() == false && options.keyDown.isDown() == false)
+            else if (presses.forward() == false && presses.backward() == false)
             {
                 sprinting = false;
             }

@@ -137,9 +137,9 @@ public class RenderTweaks
             }
 
             profiler.push(Reference.MOD_ID+"_render_tweaks");
-            Matrix4fStack globalStack = RenderSystem.getModelViewStack();
-
-            globalStack.pushMatrix();
+//            Matrix4fStack globalStack = RenderSystem.getModelViewStack();
+//
+//            globalStack.pushMatrix();
 
             if (FeatureToggle.TWEAK_SELECTIVE_BLOCKS_RENDER_OUTLINE.getBooleanValue())
             {
@@ -149,13 +149,14 @@ public class RenderTweaks
             {
                 if (posLookingAt != null)
                 {
-                    RenderUtils.renderBlockOutline(posLookingAt, expand, lineWidthBlockBox, colorLooking, false);
+//                    RenderUtils.renderBlockOutline(posLookingAt, expand, lineWidthBlockBox, colorLooking, false);
+                    RenderUtils.scheduleBlockOutline(posLookingAt, expand, lineWidthBlockBox, colorLooking, false);
                 }
 
                 renderSelection(posMatrix, projMatrix, profiler, AREA_SELECTION);
             }
 
-            globalStack.popMatrix();
+//            globalStack.popMatrix();
             profiler.pop();
         }
     }
@@ -169,11 +170,13 @@ public class RenderTweaks
         profiler.push("lists");
         for (ListMapEntry entry : SELECTIVE_BLACKLIST.values())
         {
-            RenderUtils.renderBlockOutline(entry.currentPosition, expand, lineWidthBlockBox, colorBlacklist, false);
+//            RenderUtils.renderBlockOutline(entry.currentPosition, expand, lineWidthBlockBox, colorBlacklist, false);
+            RenderUtils.scheduleBlockOutline(entry.currentPosition, expand, lineWidthBlockBox, colorBlacklist, false);
         }
         for (ListMapEntry entry : SELECTIVE_WHITELIST.values())
         {
-            RenderUtils.renderBlockOutline(entry.currentPosition, expand, lineWidthBlockBox, colorWhitelist, false);
+//            RenderUtils.renderBlockOutline(entry.currentPosition, expand, lineWidthBlockBox, colorWhitelist, false);
+            RenderUtils.scheduleBlockOutline(entry.currentPosition, expand, lineWidthBlockBox, colorWhitelist, false);
         }
         profiler.pop();
     }
@@ -330,27 +333,33 @@ public class RenderTweaks
         {
             if (pos1.equals(pos2) == false)
             {
-                RenderUtils.renderAreaOutlineNoCorners(pos1, pos2, lineWidthArea, colorX, colorY, colorZ);
-                RenderUtils.renderAreaSides(pos1, pos2, sideColor, posMatrix, false);
-                RenderUtils.renderBlockOutline(pos1, expand, lineWidthBlockBox, colorPos1, false);
-                RenderUtils.renderBlockOutline(pos2, expand, lineWidthBlockBox, colorPos2, false);
+//                RenderUtils.renderAreaOutlineNoCorners(pos1, pos2, lineWidthArea, colorX, colorY, colorZ);
+//                RenderUtils.renderAreaSides(pos1, pos2, sideColor, posMatrix, false);
+//                RenderUtils.renderBlockOutline(pos1, expand, lineWidthBlockBox, colorPos1, false);
+//                RenderUtils.renderBlockOutline(pos2, expand, lineWidthBlockBox, colorPos2, false);
+                RenderUtils.scheduleSelectionBox(pos1, pos2, expand, lineWidthArea, lineWidthBlockBox,
+                                                 sideColor, colorPos1, colorPos2, colorX, colorY, colorZ);
             }
             else
             {
-                RenderUtils.renderBlockOutlineOverlapping(pos1, expand, lineWidthBlockBox, colorPos1, colorPos2,
-                                                          colorOverlapping, posMatrix, false);
+//                RenderUtils.renderBlockOutlineOverlapping(pos1, expand, lineWidthBlockBox, colorPos1, colorPos2,
+//                                                          colorOverlapping, posMatrix, false);
+                RenderUtils.scheduleBlockOutlineOverlapping(pos1, expand, lineWidthBlockBox, colorPos1, colorPos2,
+                                                            colorOverlapping, false);
             }
         }
         else
         {
             if (pos1 != null)
             {
-                RenderUtils.renderBlockOutline(pos1, expand, lineWidthBlockBox, colorPos1, false);
+//                RenderUtils.renderBlockOutline(pos1, expand, lineWidthBlockBox, colorPos1, false);
+                RenderUtils.scheduleBlockOutline(pos1, expand, lineWidthBlockBox, colorPos1, false);
             }
 
             if (pos2 != null)
             {
-                RenderUtils.renderBlockOutline(pos2, expand, lineWidthBlockBox, colorPos2, false);
+//                RenderUtils.renderBlockOutline(pos2, expand, lineWidthBlockBox, colorPos2, false);
+                RenderUtils.scheduleBlockOutline(pos2, expand, lineWidthBlockBox, colorPos2, false);
             }
         }
 

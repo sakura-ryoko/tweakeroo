@@ -132,32 +132,32 @@ public class MiscUtils
                                                               double rampAmount,
                                                               double decelerationFactor)
     {
-        Options options = Minecraft.getInstance().options;
+        var presses = CameraUtils.getRealInput(Minecraft.getInstance().player).keyPresses;
         int forward = 0;
         int vertical = 0;
         int strafe = 0;
 
-        if (options.keyUp.isDown())
+        if (presses.forward())
         {
             forward += 1;
         }
-        if (options.keyDown.isDown())
+        if (presses.backward())
         {
             forward -= 1;
         }
-        if (options.keyLeft.isDown())
+        if (presses.left())
         {
             strafe += 1;
         }
-        if (options.keyRight.isDown())
+        if (presses.right())
         {
             strafe -= 1;
         }
-        if (options.keyJump.isDown())
+        if (presses.jump())
         {
             vertical += 1;
         }
-        if (options.keyShift.isDown())
+        if (presses.shift())
         {
             vertical -= 1;
         }

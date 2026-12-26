@@ -27,7 +27,6 @@ public abstract class MixinClientPlayerEntity_freeCam extends AbstractClientPlay
     @Shadow public ClientInput input;
 
     @Unique private final DummyMovementInput dummyMovementInput = new DummyMovementInput(null);
-    @Unique private ClientInput realInput;
 
     private MixinClientPlayerEntity_freeCam(ClientLevel world, GameProfile profile)
     {
@@ -35,26 +34,25 @@ public abstract class MixinClientPlayerEntity_freeCam extends AbstractClientPlay
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
-    private void tweakeroo_disableMovementInputsPre(CallbackInfo ci)
+    private void tweakeroo_updateMovementInputs(CallbackInfo ci)
     {
         if (CameraUtils.shouldPreventPlayerMovement())
         {
-            this.realInput = this.input;
-            this.input = this.dummyMovementInput;
+            if (this.input != this.dummyMovementInput)
+            {
+                this.dummyMovementInput.setRealInput(this.input);
+                this.input = this.dummyMovementInput;
+            }
         }
-    }
-
-    @Inject(method = "tick", at = @At("RETURN"))
-    private void tweakeroo_disableMovementInputsPost(CallbackInfo ci)
-    {
-        if (this.realInput != null)
+        else if (this.dummyMovementInput.getRealInput() != null)
         {
+            // check if another mod replaced input to prevent overwriting it
             if (this.input == this.dummyMovementInput)
             {
-                this.input = this.realInput;
+                this.input = this.dummyMovementInput.getRealInput();
             }
 
-            this.realInput = null;
+            this.dummyMovementInput.setRealInput(null);
         }
     }
 

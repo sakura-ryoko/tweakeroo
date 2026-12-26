@@ -17,6 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -31,6 +32,7 @@ import fi.dy.masa.malilib.util.WorldUtils;
 import fi.dy.masa.malilib.util.data.Color4f;
 import fi.dy.masa.malilib.util.data.tag.CompoundData;
 import fi.dy.masa.malilib.util.data.tag.ListData;
+import fi.dy.masa.malilib.util.data.tag.converter.DataConverterNbt;
 import fi.dy.masa.malilib.util.nbt.NbtInventory;
 import fi.dy.masa.malilib.util.nbt.NbtKeys;
 import fi.dy.masa.tweakeroo.config.Configs;
@@ -191,6 +193,24 @@ public class RenderHandler implements IRenderer
                 }
             }
         }
+        else if (stack.getComponents().has(DataComponents.BLOCK_ENTITY_DATA))
+        {
+            if (FeatureToggle.TWEAK_SHULKERBOX_DISPLAY.getBooleanValue() &&
+                (Configs.Generic.SHULKER_DISPLAY_REQUIRE_SHIFT.getBooleanValue() == false || GuiBase.isShiftDown()))
+            {
+                TypedEntityData<?> typeData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+
+                if (typeData != null)
+                {
+                    CompoundData data = DataConverterNbt.fromVanillaCompound(typeData.copyTagWithoutId());
+
+                    if (InventoryUtils.hasDataItems(data))
+                    {
+                        fi.dy.masa.malilib.render.RenderUtils.renderDataItemsPreview(ctx, stack, data, x, y, Configs.Generic.SHULKER_DISPLAY_BACKGROUND_COLOR.getBooleanValue());
+                    }
+                }
+            }
+        }
         else if (stack.getComponents().has(DataComponents.BUNDLE_CONTENTS) && InventoryUtils.bundleHasItems(stack))
         {
             if (FeatureToggle.TWEAK_BUNDLE_DISPLAY.getBooleanValue() &&
@@ -208,6 +228,7 @@ public class RenderHandler implements IRenderer
 
         if (mc.player != null)
         {
+            // todo 26.1+ onExtractWorldLast()
             RenderTweaks.render(posMatrix, projMatrix, profiler);
             this.renderOverlays(posMatrix, mc);
         }
