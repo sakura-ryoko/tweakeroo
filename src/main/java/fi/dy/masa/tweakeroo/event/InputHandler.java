@@ -24,6 +24,7 @@ import fi.dy.masa.malilib.hotkeys.*;
 import fi.dy.masa.malilib.util.GuiUtils;
 import fi.dy.masa.malilib.util.InfoUtils;
 import fi.dy.masa.malilib.util.MathUtils;
+import fi.dy.masa.malilib.util.input.InputUtils;
 import fi.dy.masa.tweakeroo.Reference;
 import fi.dy.masa.tweakeroo.config.Configs;
 import fi.dy.masa.tweakeroo.config.FeatureToggle;
@@ -253,9 +254,9 @@ public class InputHandler implements IKeybindProvider, IKeyboardInputHandler, IM
             else if (FeatureToggle.TWEAK_ZOOM.getKeybind().isKeybindHeld() ||
                      (FeatureToggle.TWEAK_ZOOM.getBooleanValue() && Hotkeys.ZOOM_ACTIVATE.getKeybind().isKeybindHeld()))
             {
-                double diff = GuiBase.isCtrlDown() ?
-                        Configs.Generic.ZOOM_FOV_DIFFERENCE_CTRL.getDoubleValue() :
-                        Configs.Generic.ZOOM_FOV_DIFFERENCE.getDoubleValue();
+                double diff = InputUtils.isCtrlDown()
+                              ? Configs.Generic.ZOOM_FOV_DIFFERENCE_CTRL.getDoubleValue()
+                              : Configs.Generic.ZOOM_FOV_DIFFERENCE.getDoubleValue();
                 
                 double newValue = Configs.Generic.ZOOM_FOV.getDoubleValue() + (dWheel < 0 ? diff : -diff);
                 Configs.Generic.ZOOM_FOV.setDoubleValue(MathUtils.clamp(newValue, Configs.Generic.ZOOM_MINIMUM_FOV.getDoubleValue(), Configs.Generic.ZOOM_MAXIMUM_FOV.getDoubleValue()));
@@ -275,9 +276,9 @@ public class InputHandler implements IKeybindProvider, IKeyboardInputHandler, IM
                      !FeatureToggle.TWEAK_ZOOM.getKeybind().isKeybindHeld() &&
                      player != null && player.isScoping())
             {
-                double diff = GuiBase.isCtrlDown() ?
-                              Configs.Generic.ZOOM_FOV_DIFFERENCE_CTRL.getDoubleValue() :
-                              Configs.Generic.ZOOM_FOV_DIFFERENCE.getDoubleValue();
+                double diff = InputUtils.isCtrlDown()
+                              ? Configs.Generic.ZOOM_FOV_DIFFERENCE_CTRL.getDoubleValue()
+                              : Configs.Generic.ZOOM_FOV_DIFFERENCE.getDoubleValue();
 
                 double newValue = Configs.Generic.ZOOM_FOV.getDoubleValue() + (dWheel < 0 ? diff : -diff);
                 Configs.Generic.ZOOM_FOV.setDoubleValue(newValue);

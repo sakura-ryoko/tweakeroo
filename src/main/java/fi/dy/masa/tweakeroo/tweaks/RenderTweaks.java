@@ -135,9 +135,9 @@ public class RenderTweaks
             }
 
             profiler.push(Reference.MOD_ID+"_render_tweaks");
-            Matrix4fStack globalStack = RenderSystem.getModelViewStack();
-
-            globalStack.pushMatrix();
+//            Matrix4fStack globalStack = RenderSystem.getModelViewStack();
+//
+//            globalStack.pushMatrix();
 
             if (FeatureToggle.TWEAK_SELECTIVE_BLOCKS_RENDER_OUTLINE.getBooleanValue())
             {
@@ -154,7 +154,7 @@ public class RenderTweaks
                 renderSelection(profiler, mc, AREA_SELECTION);
             }
 
-            globalStack.popMatrix();
+//            globalStack.popMatrix();
             profiler.pop();
         }
     }
