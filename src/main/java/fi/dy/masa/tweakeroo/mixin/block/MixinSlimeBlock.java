@@ -5,9 +5,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import fi.dy.masa.tweakeroo.config.Configs;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.SlimeBlock;
@@ -25,7 +25,7 @@ public abstract class MixinSlimeBlock extends HalfTransparentBlock
     @Inject(method = "stepOn", at = @At("HEAD"), cancellable = true)
     private void onEntityWalkOnSlime(Level level, BlockPos pos, BlockState onState, Entity entity, CallbackInfo ci)
     {
-        if (Configs.Disable.DISABLE_SLIME_BLOCK_SLOWDOWN.getBooleanValue() && entity instanceof Player)
+        if (Configs.Disable.DISABLE_SLIME_BLOCK_SLOWDOWN.getBooleanValue() && entity == Minecraft.getInstance().player)
         {
             super.stepOn(level, pos, onState, entity);
             ci.cancel();
